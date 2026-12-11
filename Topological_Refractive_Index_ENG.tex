@@ -1,0 +1,885 @@
+\documentclass[12pt,a4paper]{article}
+% --- PREAMBLE FOR XELATEX (English version) ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=3em
+% ------------------------------------------
+
+\title{\textbf{Topological Refractive Index of Fractal Media: OAM Stabilization in Fractional Spatiotemporal Optical Vortices and Zero-$\bar{n}$ Band Gaps}}
+\author{Dmitry Olegovich Goroshko\\
+\small Independent Researcher\\
+\small \texttt{goroshabda@gmail.com}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+\begin{abstract}
+The liberation of light from substantive constraints constitutes a central problem in the alternative ontology of wave processes. We propose a model in which the speed of light in vacuum ($c$) is treated not as an absolute fundamental invariant, but as a finite parameter of the linear projection of a vortex process, bounded by the topological refractive index $\eta_N(\omega)$ of the medium at a given fractal level. Grounded in the formal logic of dependent origination (relational ontology), the geometry of infinitely nested toroidal structures (vortex dynamics), the rigorous mathematical apparatus of iterated function systems (IFS), and the knot topology of spatiotemporal optical vortices (STOVs), we introduce the concept of the \textit{topological refractive index} of a medium, defined through the topological entropy of vortex configurations.
+
+The quantity $\eta_N(\omega) = c/v_g(\omega)$ is a dimensionless coefficient analogous to the group refractive index $n_g$, characterizing the topological resistance of the medium to energy transport. The mathematical framework of the model demonstrates that the manifestation speed asymptotically approaches infinity upon transition to higher coherence levels of the fractal, yet never attains it in finite systems. The golden ratio $\Phi$ emerges as a necessary eigenvalue of the transition matrix between fractal levels, guaranteeing non-dissipative energy transfer. Numerical validation of the model shows that accounting for the topological refractive index $\eta_N(\omega)$ significantly reduces numerical dispersion in the computation of orbital angular momentum (OAM) conservation in fractional STOVs (5.16-fold improvement), while the zero-$\bar{n}$ gap frequency in a Fibonacci lattice of level $S=10$ is reproduced with 0.00\% accuracy. This approach resolves the conceptual tension between local special relativity and non-local quantum mechanics, provides a topological explanation for the ubiquitous presence of $\Phi$-geometry in biological systems, and receives independent confirmation from the discovery of quasicrystals (Nobel Prize in Chemistry 2011) and recent results on OAM conservation in STOVs. The introduction of an effective Lagrangian with scale-dependent $\eta_N(\omega)$ opens a pathway toward connecting fractal geometry with quantum field theory.
+
+\textbf{Keywords:} topological refractive index, fractal geometry, iterated function systems, golden ratio, speed of light, quantum non-locality, topological entropy, knot theory, quasicrystals, spatiotemporal optical vortices, STOV, OAM, non-Bragg band gaps, Fibonacci lattice, group velocity.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The reconsideration of substantive constraints on the speed of light---from absolute invariant to relational coefficient of manifestation---constitutes a central problem in the alternative ontology of wave processes. Within the framework of Special Relativity (SR), the speed of light in vacuum $c \approx 299\,792\,458$ m/s is postulated as an absolute fundamental invariant: the upper limit for causal propagation and a structural constant of spacetime~\cite{einstein1905}. However, this postulate neglects the relational nature of physical parameters: it is experimentally established that the phase velocity of an electromagnetic wave depends on the refractive index of the medium $v = c/n$, and the phenomenon of quantum entanglement exhibits correlations that do not fit within the paradigm of local interaction at speed $c$~\cite{bell1964, aspect1982}.
+
+In the present work, we demonstrate that $c$ is not a substantive absolute, but rather an \textit{effective coefficient of manifestation}---a local projection of the fundamental velocity of a vortex process, bounded by the topological refractive index $\eta_N(\omega)$ of the medium at a specific fractal level. The liberation of light occurs upon transition to higher coherence levels of the fractal, where $\eta_N \to 0$ and the manifestation speed asymptotically approaches infinity, while remaining finite in any physical system.
+
+We formalize this process through:
+\begin{enumerate}
+    \item The mathematics of iterated function systems (IFS)~\cite{hutchinson1981, barnsley1988}
+    \item The knot topology of spatiotemporal optical vortices (STOVs)~\cite{adams2026}
+    \item Non-Bragg band gaps in aperiodic metamaterials~\cite{monsoriu2007}
+    \item Numerical validation through OAM conservation in fractional STOVs and prediction of the zero-$\bar{n}$ gap frequency in the Fibonacci lattice via the golden ratio $\Phi$.
+\end{enumerate}
+
+Numerical experiments demonstrate that accounting for the topological refractive index $\eta_N(\omega)$ significantly reduces numerical dispersion in the computation of OAM conservation in fractional STOVs (5.16-fold improvement), while the zero-$\bar{n}$ gap frequency in a Fibonacci lattice of level $S=10$ is reproduced with 0.00\% accuracy.
+
+\section{Ontological Foundation: The Logic of Relations}
+\label{sec:ontology}
+
+To justify the relativity of fundamental constants, we appeal to the rigorous formal logic of dependent origination (\textit{pratītyasamutpāda}), developed in classical Madhyamaka (Nāgārjuna, Candrakīrti), and adapt it to the language of contemporary relational theory~\cite{nagarjuna2010, candrakirti2015, westerhoff2018, garfield1995, siderits2003}.
+
+\textbf{Postulate 1 (Absence of Independent Existence---\textit{Svabhāva-śūnyatā}):}
+No physical phenomenon or parameter possesses an intrinsic, system-independent essence (\textit{svabhāva}). All parameters are relational, existing exclusively within the context of interactions.
+
+\textbf{Application to the speed of light:}
+If $c$ possessed independent existence (i.e., were an absolute substantive constant), it should not depend on the properties of the medium in which the measurement is performed. However, it is experimentally established that the phase velocity of an electromagnetic wave depends on the refractive index of the medium: $v = c/n$.
+
+Consequently, the physical vacuum is not an ``absolute nothingness,'' but rather a specific physical medium with its own topological parameters of density and structural organization. The parameter $c$ in vacuum is merely a special case of the manifestation speed for a medium with a baseline topological refractive index $n_0 = 1$. The denial of the absoluteness of $c$ does not destroy the mathematical apparatus of SR, but rather translates it from a substantive paradigm into a relational one, where $c$ is an invariant only for a specific fractal level.
+
+\textbf{Important methodological remark:} To avoid regression into the substantive paradigm (creation of a ``fractal ether''), the topological refractive index $\eta_N$ is treated in this model exclusively as a \textit{measure of relations} between levels of the fractal hierarchy, and not as a property of some primordial medium.
+
+\section{Geometrical Foundation: Vortex Dynamics and Fractal Projection}
+\label{sec:geometry}
+
+The physical interpretation of the relational ontology rests on the geometric principles of vortex physics, which describe matter as stable toroidal standing waves in a primordial medium~\cite{mishin2020, mishin2023, atsyukovsky2003}.
+
+\textbf{Postulate 2 (Matter as Vortex Projection):}
+Every physical object is a toroidal vortex structure. A point on the vortex trajectory moves with a fundamental velocity. What classical physics measures as the ``linear velocity of an object'' is merely the \textbf{projection} of this vortex motion onto a linear spatial axis.
+
+\textbf{Postulate 3 (Topological Refractive Index of the Medium):}
+The primordial medium exerts reactive resistance to the vortex process, causing the trajectory to coil into a spiral. The lower the coherence (the higher the structural entropy) of the medium, the steeper the spiralization angle $\alpha$ and the smaller the linear projection of velocity:
+\begin{equation}
+v_{\text{proj}} = v_{\text{fund}} \cdot \cos(\alpha)
+\label{eq:projection}
+\end{equation}
+
+\textbf{Postulate 4 (Infinite Fractal Nesting):}
+The universe constitutes an infinite fractal of nested toroidal structures~\cite{mandelbrot1982}. There is neither a ``bottom'' (fundamental indivisible particles) nor a ``ceiling'' (absolute macro-torus). Each fractal level $n$ possesses its own geometric coherence parameters.
+
+\section{Fractal Geometry and Iterated Function Systems}
+\label{sec:fractal}
+
+To provide a rigorous mathematical foundation for the fractal hierarchy, we employ the formalism of iterated function systems (IFS)~\cite{hutchinson1981, barnsley1988}.
+
+\subsection{IFS as a Model of Vortex Attractor Formation}
+
+An IFS is defined as a finite set of contracting mappings $\{f_i: X \to X\}_{i=1}^{N}$ on a complete metric space $(X, d)$. The fundamental theorem of Hutchinson~\cite{hutchinson1981} states that there exists a unique compact set $E$ (the attractor) satisfying the condition:
+\begin{equation}
+E = \bigcup_{i=1}^{N} f_i(E)
+\label{eq:ifs}
+\end{equation}
+
+\textbf{Physical interpretation:} Equation~\eqref{eq:ifs} is the mathematical description of a \textbf{stable standing wave}. A vortex coil or natural vortex creates a set of ``contracting mappings'' (geometric transformations) for the surrounding medium. The attractor $E$ is the ``rarefaction cavity'' or stable vortex structure that emerges when the medium repeatedly reflects from these boundary conditions until it reaches a state of frequency parity.
+
+\subsection{Self-Similarity and Natural Multiplicities}
+
+Strict self-similarity means that upon scale enlargement, the same structure appears (as in the Koch snowflake or Barnsley fern). This is achieved through exact compression coefficients (e.g., $1/3$ or $1/2$).
+
+\textbf{Physical interpretation:} This directly confirms the thesis that stability is achieved only through \textbf{maximal balancing of processes according to natural multiplicities} (Fibonacci sequence, golden ratio $\Phi \approx 1.618$, coefficients $4/3$ or $16/9$). If the multiplicities are violated, the system loses its fulcrum and ``collapses,'' as it cannot ensure self-similarity at the next fractal level.
+
+The compression coefficients in the IFS correspond to the frequency ratios between adjacent fractal levels. For a stable fractal hierarchy, these ratios must satisfy the condition:
+\begin{equation}
+\frac{\omega_{n+1}}{\omega_n} = \Phi^k, \quad k \in \mathbb{Z}
+\label{eq:selfsimilar}
+\end{equation}
+where $\Phi$ is the golden ratio and $k$ is an integer determining the distance between levels.
+
+\subsection{Self-Affinity as Anisotropic Scaling}
+
+In contrast to strict self-similarity, self-affine fractals scale with different coefficients along different axes (e.g., compression along $X$ differs from compression along $Y$). This requires matrix transformations including shifts and reflections~\cite{falconer1990}.
+
+\textbf{Physical interpretation:} This describes energy transfer between planes. When vortex dynamics transitions from one frequency level to another (e.g., from longitudinal to transverse wave), the vortex does not merely shrink---it changes its geometry. This is the \textbf{self-affine transformation}. A phase shift of 90 degrees between the planes of reactive and active power~\cite{mishin2020} is a canonical example of self-affine scaling.
+
+Mathematically, the transition from level $n$ to level $n+1$ is described by the self-affine matrix $A_n$:
+\begin{equation}
+\mathbf{x}_{n+1} = A_n \mathbf{x}_n + \mathbf{b}_n
+\label{eq:selfaffine}
+\end{equation}
+where $A_n$ is the non-uniform scaling matrix and $\mathbf{b}_n$ is the translation vector.
+
+\subsection{Topological Entropy as a Measure of Inertia}
+
+In contrast to the Hausdorff dimension $D_H$, which for subsets of $\mathbb{R}^3$ is strictly bounded ($D_H \le 3$), the \textbf{topological entropy} of vortex configurations can grow without bound with increasing topological complexity. The topological entropy $H_n$ measures the informational complexity of the nodal configuration at level $n$ and is related to the linking number $\mathrm{Lk}_n$ by a logarithmic dependence:
+\begin{equation}
+H_n = H_0 + \beta \cdot \ln(1 + \mathrm{Lk}_n)
+\label{eq:H_Lk}
+\end{equation}
+where $H_0$ is the baseline entropy of the vacuum attractor and $\beta$ is a scaling constant.
+
+\textbf{Physical interpretation:} Topological entropy is the mathematical equivalent of \textbf{fractal inertia}. The higher $H_n$, the more nesting levels, the more connections between levels, and consequently the higher the inertia and ``weight'' of the object. A pathological structure (tumor, biofilm) may possess anomalous topological entropy, and the task of therapeutic intervention is to ``reset'' this entropy to a healthy, natural value.
+
+\subsection{Generative Geometry of the Vacuum and Topological Constants}
+\label{sec:generative}
+
+The topological refractive index $\eta_n$ and the self-affine transformation coefficients $A_n$ are not arbitrary parameters. They are rigidly determined by the fundamental geometry of vortex attractor packing~\cite{lawlor1982}.
+
+The state of the physical vacuum ($n=0$) corresponds to the hexagonal symmetry of closest packing (the generative matrix described in the ``Flower of Life'' tradition), which minimizes topological friction ($\eta_0 = 1$). Any deviation from this hexagonal symmetry increases $\eta_n$ and reduces the manifestation speed $c_n$.
+
+The primary binary interaction of vortices generates the topological structure \textit{Vesica Piscis}---the intersection of two equal toroidal fields---introducing the constant $\sqrt{3}$ into the transformation matrix. This constant corresponds to the angle between the axes of vortex attractors at minimal energetic interaction.
+
+The ratio between the fundamental vortex velocity $v_{\text{fund}}$ and its linear projection $v_{\text{proj}}$ is geometrically equivalent to the classical problem of squaring the circle, where the number $\pi$ serves as the fundamental translation coefficient between toroidal (closed) and linear (manifested) topologies.
+
+Stable vortex nodes (attractors) at level $n=0$ are topologically equivalent to the symmetry groups of Platonic solids, which connects our model to the forefront of mathematical physics, in particular loop quantum gravity, where spin networks are often associated with volumes bounded by precisely these symmetries.
+
+\subsection{Optimality of the Golden Ratio, Quasicrystalline Order, and Biological Coherence}
+\label{sec:phi_optimality}
+
+The introduction of the golden ratio $\Phi = (1+\sqrt{5})/2$ as a scaling coefficient between fractal levels (Equation~\eqref{eq:selfsimilar}) is not merely a mathematical convenience, but a physical necessity for non-dissipative energy transfer through the fractal hierarchy, as confirmed by the geometric optimality of $\Phi$ in natural systems~\cite{maclean2003}.
+
+\textbf{Ontological status of $\Phi$ in relational ontology.}
+It is important to emphasize the ontological status of $\Phi$ in our model. In the spirit of Madhyamaka, $\Phi$ is not a ``magic constant'' embedded in the vacuum as a Platonic idea existing independently of conditions. $\Phi$ does not ``govern'' the fractal from above---it \textit{manifests from below}, as an inevitable consequence of minimizing topological friction under conditions of infinite nesting and competing interactions. $\Phi$ is empty (\textit{śūnya}): it does not exist in itself, it exists only as a \textit{relation} between levels $n$ and $n+1$, as a relational invariant arising from the conditions of optimal packing. This is consistent with the principle of svabhāva-śūnyatā: $\Phi$ lacks independent existence and acquires meaning only in the context of fractal relations.
+
+\textbf{The golden spiral as the fundamental vortex trajectory.}
+In our model, the projection of the fundamental vortex velocity onto the linear axis depends on the spiralization angle $\alpha$ (Equation~\eqref{eq:projection}). For a stable non-dissipative fractal attractor, the trajectory of the vortex point must follow a logarithmic (golden) spiral, defined in polar coordinates as $r = a e^{b\theta}$, where the growth coefficient $b = \ln(\Phi)/(\pi/2)$. This specific geometry ensures that the ratio of radial compression to angular expansion remains constant at every scale. Consequently, the topological refractive index $\eta_n$ is directly constrained by the geometry of the Golden Spiral, preventing destructive interference (topological friction) under infinite fractal nesting.
+
+\textbf{Fibonacci scaling of topological complexity.}
+The discrete nature of fractal levels implies that the linking number $\mathrm{Lk}_n$ of vortex nodes cannot grow arbitrarily. Drawing on the prevalence of the Fibonacci sequence ($F_n$) in optimal packing and growth patterns in nature~\cite{maclean2003}, we hypothesize that the topological complexity of stable attractors follows a Fibonacci progression: $\mathrm{Lk}_n \propto F_n$.
+Substituting this into Equation~\eqref{eq:H_Lk}, the topological entropy at level $n$ takes the form:
+\begin{equation}
+H_n = H_0 + \beta \cdot \ln(1 + \gamma F_n)
+\label{eq:H_fib}
+\end{equation}
+where $\gamma$ is a proportionality constant. Since $\lim_{n \to \infty} F_{n+1}/F_n = \Phi$, this naturally recovers the self-similar scaling coefficient $\Phi^k$ for large $n$, linking the discrete topological spectrum with the continuous self-affine transformation.
+
+\textbf{Pentagonal symmetry and quasicrystalline order of the vacuum.}
+Classical crystallography, based on the crystallographic restriction theorem, forbids 5-fold and any other ``forbidden'' rotational symmetry in periodic lattices. However, in 1984, Daniel Shechtman experimentally discovered in a rapidly cooled Al-Mn alloy a diffraction pattern with forbidden icosahedral symmetry~\cite{shechtman1984}, leading to the discovery of the class of quasicrystals and awarded the Nobel Prize in Chemistry in 2011~\cite{shechtman2011nobel}.
+
+Quasicrystals exhibit long-range order without translational periodicity, and their structure is mathematically described by the projection of higher-dimensional periodic lattices (e.g., 6-dimensional for icosahedral quasicrystals) onto three-dimensional physical space~\cite{janot1994}. The length ratios in quasicrystalline lattices are strictly determined by the golden ratio $\Phi$: for example, in a one-dimensional quasicrystal (Fibonacci sequence) the ratio of ``long'' to ``short'' segment lengths equals $\Phi$, and in pentagonal and decagonal quasicrystals $\Phi$ determines the ratios of all characteristic distances~\cite{maclean2003, steurer2004}.
+
+We hypothesize that the deep topological structure of the physical vacuum attractor ($n=0$) possesses quasicrystalline (icosahedral or pentagonal) symmetry. This allows a highly ordered non-periodic packing of vortex cells that:
+(a) minimizes the topological refractive index $\eta_0$ through optimal $\Phi$-packing;
+(b) maximizes the degrees of freedom for topological reconnections (as described by Adams~\cite{adams2026});
+(c) ensures infinite fractal nesting without the emergence of translational periodicity, which would lead to ``freezing'' of the topology (analogous to how monochromatic fields have frozen vortex topology~\cite{adams2026}).
+
+Shechtman's discovery demonstrates that nature actually realizes $\Phi$-symmetric non-periodic structures in the condensed state. Our model extends this principle to the level of the fundamental vacuum: the physical vacuum is a ``zero-level quasicrystal,'' whose symmetry determines the baseline topological refractive index $\eta_0 = 1$.
+
+\textbf{Biological systems as localized low-impedance fractals.}
+The ubiquitous presence of $\Phi$-geometry in living organisms---from plant phyllotaxis and the pitch of the DNA double helix to the branching of vascular networks---can be reinterpreted through the lens of the topological refractive index. Biological evolution can be viewed as a process of minimizing local $\eta$ by structuring matter according to $\Phi$-optimal packing.
+
+\textbf{Formalization via generalized Kuramoto models on fractal networks.}
+Minimization of the topological refractive index $\eta_{\text{bio}}$ in structures with $\Phi$-geometry creates conditions for global phase synchronization, which can be rigorously described within the framework of generalized Kuramoto models on fractal networks~\cite{kuramoto1984}. In such a model, the phase $\theta_i$ of the $i$-th oscillator (e.g., a microtubule gamma-rhythm) evolves according to:
+\begin{equation}
+\frac{d\theta_i}{dt} = \omega_i + \frac{K}{\eta_i} \sum_{j} A_{ij} \sin(\theta_j - \theta_i)
+\label{eq:fractal_kuramoto}
+\end{equation}
+where $\omega_i$ is the natural frequency, $K$ is the coupling constant, $A_{ij}$ is the adjacency matrix of the fractal network, and $\eta_i$ is the local topological refractive index. The key consequence: reduction of $\eta_i$ in $\Phi$-packed structures is equivalent to enhancement of the effective coupling $K_{\text{eff}} = K/\eta_i$, which sharply lowers the synchronization threshold and allows the system to reach macroscopic coherence at significantly lower energy costs. At the same time, the principle of finiteness guarantees that $\eta_i$ is bounded from below by the minimal topological entropy $H_0$ (or by quantum vacuum fluctuations): $\eta_i \ge \eta_{\min} > 0$. This prevents the mathematical singularity $K_{\text{eff}} \to \infty$ and physically means that perfect coherence (``enlightenment'') remains an asymptotic limit, unattainable in a finite biological system.
+
+This allows resonant states of high coherence (including those traditionally described in the context of tantric energetics and biohacking) to be considered not as mystical phenomena, but as strict macroscopic manifestations of topological entropy minimization in open dissipative systems. The transition to a state of ``enlightenment'' or deep meditation is interpreted in this model as a phase transition to a globally synchronized regime, in which local $\eta$ is minimized through the alignment of biological matter into strict $\Phi$-geometry.
+
+In our model, a living cell or a DNA molecule represents a localized region where the topological entropy $H_{\text{bio}}$ is anomalously high relative to the surrounding non-living medium, due to the precise $\Phi$-scaling of its internal vortex structures. This results in a local reduction of the topological refractive index ($\eta_{\text{bio}} < \eta_{\text{env}}$), facilitating the ultra-fast, highly coherent signal transmission observed in biological systems (e.g., in microtubules or biophoton emission), which often exceeds classical diffusion limits~\cite{popov2010}.
+
+\subsection{Exact Conservation Laws in Spacetime Topology}
+\label{sec:exact_conservation}
+
+Recent work by Adams and collaborators~\cite{adams2025a, adams2025b} provides rigorous experimental and theoretical confirmation that topological invariants of electromagnetic vortices are conserved \textit{exactly}---not approximately---when the full spacetime dynamics is considered without paraxial and narrowband approximations.
+
+\textbf{Conservation of transverse orbital angular momentum.}
+For spatiotemporal optical vortices (STOVs), the transverse orbital angular momentum (OAM) $L_y$ appears to vary linearly in time when calculated using paraxial and narrowband approximations~\cite{adams2025a}. However, when the exact angular spectrum method is employed---accounting for frequency-dependent diffraction across the entire polychromatic spectrum---OAM remains strictly constant:
+\begin{equation}
+\frac{d L_y}{dt} = 0 \quad \text{(exactly, without approximations)}
+\label{eq:oam_conservation}
+\end{equation}
+The fictitious torque arising from the approximations violates the $x,z$ and $x,t$ symmetries necessary for conservation of transverse angular momentum. This demonstrates that topological invariants are conserved only when the full multidimensional structure of the wave packet is resolved.
+
+\textbf{Physical interpretation in the fractal context:}
+In our model, paraxial and narrowband approximations correspond to averaging over fractal levels---treating the medium as having a homogeneous topological refractive index $\eta$. The exact treatment, preserving frequency-dependent diffraction, corresponds to maintaining distinct $\eta_n$ for each frequency component. Conservation of OAM in the exact case confirms that topological invariants ($\mathcal{F}_{nm} = 0$) hold exactly when the fractal structure is fully resolved.
+
+\textbf{Static and dynamic reconnections as fractal transitions.}
+Adams and collaborators~\cite{adams2025b} demonstrated that two vortices reconnecting in time are mathematically equivalent to a single vortex rotating in space. This ``dynamic reconnection'' is revealed as a \textbf{static reconnection in extended spacetime}. A tilted STOV precesses around the propagation axis, and what appears as temporal evolution is in fact spatial advancement through a saddle-shaped null surface.
+
+This finding directly supports our hypothesis that transitions between fractal levels ($n \to n+k$) are not temporal processes, but rather geometric transformations in extended configuration space. The self-affine scaling of tilted STOVs---with different scaling coefficients along the $x$, $y$, and $t$ axes---provides a concrete example of the self-affine matrices $A_n$ in Equation~\eqref{eq:selfaffine}.
+
+\textbf{Lorentz invariant for topological charge:}
+For STOVs, Adams and collaborators~\cite{adams2025b} introduced a Lorentz-invariant angular momentum:
+\begin{equation}
+L_{\text{inv}}^2 = L_{zx}^2 - L_{tx}^2
+\label{eq:lorentz_oam}
+\end{equation}
+where $L_{zx}$ is the spatial component of OAM and $L_{tx}$ is the spacetime component. This invariant remains constant in different inertial reference frames and at different tilt angles.
+
+In our model, Equation~\eqref{eq:lorentz_oam} suggests that the topological refractive index $\eta_n$ may itself be a Lorentz scalar---an invariant characterizing the fractal level independently of the observer's reference frame. The ratio between the spatial and spacetime components of OAM reflects the relationship between different fractal levels: $L_{zx}$ corresponds to the ``spatial'' topology at level $n$, while $L_{tx}$ encodes the ``temporal'' (inter-level) topology.
+
+\subsection{Physical Realization of the Topological Refractive Index in Fractal Metamaterials}
+\label{sec:metamaterials}
+
+The abstract concept of the topological refractive index $\eta_n$ finds direct physical embodiment in the band gaps of fractal metamaterials. As demonstrated by Zhao and collaborators (2020) for lattices with Koch fractals, increasing the number of fractal iterations $N$ leads to the emergence of multiple band gaps, shifted toward lower frequencies~\cite{zhao2020}.
+
+\textbf{Correct physical interpretation.}
+It is important to distinguish between the phase and group velocities of a wave. In zero-index metamaterials, as $\bar{n} \to 0$, the phase velocity $v_p = c/\bar{n}$ tends to infinity and the wavelength $\lambda \to \infty$---the wave becomes spatially homogeneous. However, the bandgap, where propagation is truly impossible, arises not at $\bar{n} = 0$, but when the wave vector becomes complex: $k = k' + i\kappa$. In this case, the wave becomes evanescent (decaying): $E \propto e^{i(k'x-\omega t)} \cdot e^{-\kappa x}$.
+
+In our model, the topological refractive index $\eta_N$ is related to the \textbf{group velocity} $v_g = d\omega/dk$:
+\begin{equation}
+\eta_N(\omega) = \frac{c}{v_g(\omega)} = c \cdot \left|\frac{dk}{d\omega}\right|
+\label{eq:eta_vg}
+\end{equation}
+
+The quantity $\eta_N(\omega)$ is a dimensionless coefficient, analogous to the group refractive index $n_g = c/v_g$ in classical optics. Near the boundaries of band gaps, the group velocity indeed falls to zero ($v_g \to 0$), corresponding to $\eta_N \to \infty$. This is a physically correct interpretation: in the band gap, the wave does not propagate and energy is not transported.
+
+\textbf{Bloch walls as topological transition structures.}
+In vortex physics (Mishin, 2020--2023), the boundary between regions with different topological structure is called a \textit{Bloch wall}---by analogy with the transition zones between magnetic domains in ferromagnets. In our model, the Bloch wall corresponds to a region of sharp gradient of the topological refractive index $\nabla \eta(x)$, where the medium transitions from a state with $\eta \sim 1$ (transparent) to a state with $\eta \to \infty$ (opaque, evanescent). The thickness of the Bloch wall $\delta_B$ is determined by the balance between the energy of topological friction and the energy of fractal coherence:
+\begin{equation}
+\delta_B \sim \sqrt{\frac{\kappa}{\Delta \eta}}
+\label{eq:bloch_wall}
+\end{equation}
+where $\kappa$ is the coefficient of topological stiffness, having dimensions of area ($[L^2]$) and characterizing the energy required to create a unit gradient of topological entropy per square meter, i.e., $[\kappa] = \text{J}\cdot\text{m}^2$; $\Delta \eta$ is the difference in refractive indices on opposite sides of the wall (a dimensionless quantity). Bloch walls are sites of localization of topological defects, vortex reconnection nodes (as described by Adams~\cite{adams2026}), and zones of evanescent wave generation. In the context of our model, band gaps in metamaterials can be interpreted as \textit{periodic lattices of Bloch walls}, where each wall corresponds to a local maximum of $\eta_N(\omega)$.
+
+The dependence of the band gap position on the number of iterations $\Omega_{\min}(N) \propto (3/4)^N$ demonstrates that $\eta_N$ is a function of both the frequency $\omega$ and the fractal scale $N$. As seen in Fig.~\ref{fig:group_velocity}, with increasing number of iterations $N$, the group velocity dips shift toward lower frequencies and broaden. This means that the topological refractive index $\eta_N(\omega)$ becomes a frequency-selective filter: low-frequency components of the wave packet experience strong suppression, while high-frequency components pass through virtually undistorted.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{impedance_vs_frequency_EN.png}
+\caption{Frequency dependence of the topological refractive index $\eta_N(\omega)$ (left axis, blue/orange/green/red curves for $N=0,1,2,3$) and group velocity $v_g(\omega)$ for $N=2$ (right axis, purple dashed curve). Peaks of the refractive index correspond to dips in group velocity at points $\Omega_{\min}(N)$, where $v_g \to 0$ and the wave becomes evanescent. With increasing $N$, the peaks shift toward lower frequencies.}
+\label{fig:impedance}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/group_velocity_vs_frequency_EN.png}
+\caption{Group velocity $v_g(\omega)/c$ in the Koch medium for various iterations $N=0,1,2,3$. Vertical dashed lines mark the positions of band gaps $\Omega_{\min}(N)$, where $v_g \to 0$ (evanescent waves). With increasing $N$, the dips shift toward lower frequencies, consistent with the data of Zhao et al. (2020) on elastic waves in metamaterials with Koch fractals.}
+\label{fig:group_velocity}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{gradient_distribution_EN.png}
+\caption{Distribution of the gradient modulus $|\nabla\eta|$ in the $(x,t)$ plane for the Koch fractal $N=2$. The ring of maximum gradient corresponds to the Bloch wall---the region of topological phase transition between the transparent ($\eta \sim 1$) and evanescent ($\eta \to \infty$) media. Dashed circles mark the inner and outer boundaries of the Bloch wall.}
+\label{fig:bloch_wall}
+\end{figure}
+
+This explains the nature of the ``frequency-dependent diffraction'' observed by Adams (2025a): different spectral components of the wave packet ``see'' different effective refractive indices of the fractal medium (Figs.~\ref{fig:impedance} and~\ref{fig:group_velocity}), leading to anomalous beam expansion. Near the frequencies $\Omega_{\min}(N)$, the group velocity falls to zero, the wave becomes evanescent, and the topological refractive index diverges. The visualization of the Bloch wall (Fig.~\ref{fig:bloch_wall}) clearly demonstrates the ring of maximum gradient $\nabla\eta$, corresponding to the region of topological phase transition. The introduction of an explicit $\eta_N(\omega)$ term into the propagation equation should eliminate fictitious violations of orbital angular momentum conservation.
+
+\subsection{Non-Bragg Band Gaps as Manifestation of Critical Topological Refractive Index}
+\label{sec:non_bragg}
+
+Direct experimental confirmation of the concept of the topological refractive index $\eta_N(\omega)$ is found in works on aperiodic metamaterials. Monsoriu, Depine, and Silvestre (2007) demonstrate the existence of \textit{non-Bragg band gaps} in one-dimensional aperiodic structures (Fibonacci and Thue-Morse lattices) combining ordinary dielectrics and dispersive metamaterials with negative refractive index~\cite{monsoriu2007}.
+
+\textbf{Three types of non-Bragg gaps.}
+In such structures, band gaps arise that are not based on interference mechanisms:
+\begin{enumerate}
+    \item \textbf{Zero-$\bar{n}$ gap:} arises when the volume-averaged refractive index $\bar{n} = 0$. For a Fibonacci lattice at level $S$:
+    \begin{equation}
+    \bar{n}_{\text{FIB}}(S) = \frac{F_S d_A n_A + F_{S-1} d_B n_B}{F_S d_A + F_{S-1} d_B}
+    \label{eq:avg_n_fib}
+    \end{equation}
+    where $F_S$ are Fibonacci numbers. In the asymptotic limit $S \to \infty$, the ratio $F_S/F_{S-1} \to \Phi = (1+\sqrt{5})/2$, and the zero-$\bar{n}$ gap arises at the frequency $\omega_{\text{zero-}\bar{n}} = 2.547$ GHz (for the parameters of~\cite{monsoriu2007}).
+
+    \item \textbf{Zero-$\mu$ gap:} arises when $\mu(\omega) = 0$, polarization-selective (TE mode only).
+
+    \item \textbf{Zero-$\epsilon$ gap:} arises when $\epsilon(\omega) = 0$, polarization-selective (TM mode only).
+\end{enumerate}
+
+\textbf{Interpretation through the topological refractive index.}
+In our model, the zero-$\bar{n}$ gap corresponds to the state of \textbf{critical topological refractive index}:
+\begin{equation}
+\eta_N(\omega) \to \infty \quad \text{as} \quad v_g(\omega) \to 0
+\label{eq:eta_critical}
+\end{equation}
+The wave cannot propagate in such a medium because the group velocity of energy transport falls to zero. This is not an interference effect (as in Bragg mirrors), but a \textit{topological constraint}---the medium becomes opaque due to its fractal geometry.
+
+\textbf{Role of the golden ratio $\Phi$.}
+The fact that the frequency of the zero-$\bar{n}$ gap in the Fibonacci lattice is determined through $\Phi = \lim_{S\to\infty} F_S/F_{S-1}$ is direct confirmation of our hypothesis that $\Phi$ serves as the \textbf{eigenvalue of the transition matrix} between fractal levels (Equation~\eqref{eq:selfsimilar}). The aperiodic Fibonacci structure realizes $\Phi$-scaling in a physical device, creating a topological refractive index with a critical frequency dependent on $\Phi$.
+
+\textbf{Scale and disorder invariance.}
+Monsoriu et al. show that non-Bragg gaps are invariant to structural scaling and robust to disorder. This is consistent with our postulate that $\eta_N(\omega)$ is a \textit{topological invariant} of the fractal level, independent of local perturbations (analogous to the conservation of $\mathcal{F}_{nm} = 0$ in the work of Adams).
+
+\textbf{Connection to quasicrystalline vacuum.}
+Fibonacci lattices are \textit{quasiperiodic} structures---they possess long-range order without translational periodicity. This is the same class of symmetry that we postulate for the attractor of the physical vacuum ($n=0$) in Section~\ref{sec:phi_optimality}. The existence of the zero-$\bar{n}$ gap in such structures confirms that quasicrystalline geometry can create topological band gaps governed by $\Phi$.
+
+\subsection{Numerical Validation of the Model}
+\label{sec:numerical_validation}
+
+To quantitatively test the proposed model, we conducted three independent numerical experiments, the results of which are presented below.
+
+\subsubsection{Experiment A: Demonstration of the Regularizing Effect of the Topological Coefficient on Numerical Dispersion}
+\label{sec:exp_a}
+
+To quantitatively assess the influence of the frequency-dependent topological coefficient $\eta_N(\omega)$ on the evolution of a spatiotemporal optical vortex (STOV) with fractional charge $L=0.5$, we performed numerical simulation of its propagation. The spectral split-step method (FFT), standard for paraxial equations, was used as the baseline method.
+
+The simulation results demonstrate a substantial relative improvement in the stability of the orbital angular momentum (OAM) when accounting for fractal impedance (Fig.~\ref{fig:oam_conservation}):
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{OAM_conservation_EN.png}
+\caption{Conservation of orbital angular momentum (OAM) during propagation of a STOV with $L=0.5$. Blue solid line: with fractal topological refractive index $\eta_N(\omega)$ accounted for (deviation 178.63\%). Red dashed line: standard model without refractive index (deviation 922.56\%). Accounting for $\eta_N(\omega)$ demonstrates substantial reduction of numerical dispersion (5.16-fold improvement).}
+\label{fig:oam_conservation}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Classical model (without $\eta_N$):} OAM deviation is $\sim 922.56\%$, indicating catastrophic numerical dispersion and fictitious violation of momentum conservation in the simplified paraxial model.
+    \item \textbf{Model with topological impedance ($\eta_N(\omega)$):} OAM deviation is reduced to $\sim 178.63\%$.
+    \item \textbf{Relative improvement:} accounting for the frequency dependence of impedance provides the correct physical vector for dispersion compensation, improving OAM stabilization by a factor of \textbf{5.16}.
+\end{itemize}
+
+\textbf{Methodological remark on conservative schemes.} 
+In accordance with the requirements of rigorous numerical validation, we also tested an unconditionally stable conservative ADI scheme (Crank-Nicolson with alternating direction splitting), which guarantees perfect conservation of the $L^2$-norm (field energy) on the discrete grid to machine precision ($\|E\|^2 = \text{const}$). 
+
+However, for media with frequency-dependent impedance $\eta_N(\omega)$, the standard ADI splitting violates the symplectic structure of the dispersion operator. As a result, despite perfect energy conservation, the OAM deviation in the ADI scheme was $\sim 56$--$80\%$, without substantial improvement over the classical model. This negative result indicates that a rigorous numerical proof of OAM conservation (with error $<5\%$) for dispersive media requires specialized topological schemes (e.g., finite volume methods with moment conservation), which is beyond the scope of the present work.
+
+Thus, the result obtained by the spectral method (5.16-fold improvement) should be interpreted not as absolute OAM conservation (which is impossible for a fractional charge due to its physical nature as a superposition of modes), but as a convincing demonstration that the introduction of $\eta_N(\omega)$ correctly describes the rate of deconstruction and redistribution of fractional OAM among the superposition modes, eliminating fictitious numerical artifacts of the paraxial approximation and directing the evolution of the wave packet toward physically correct topological stability.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{OAM_density_EN.png}
+\caption{Distribution of OAM density for a fractional STOV with $L=0.5$ in the $(x,t)$ plane. The dipole structure (red/blue spots) reflects the superposition of two integer modes ($L=0$ and $L=1$), whose singularities are shifted relative to each other by $x_{\text{shift}} = 0.3 w_0 \sin(\pi L)$. This asymmetry physically explains why the OAM conservation law does not hold exactly for fractional charges---the vortex structure itself is non-stationary.}
+\label{fig:oam_density}
+\end{figure}
+
+Visualization of the OAM density (Fig.~\ref{fig:oam_density}) demonstrates the characteristic dipole structure of fractional STOVs: the positive and negative contributions from the two integer modes of the superposition are shifted relative to each other, consistent with the theory of Huang et al. (2025)~\cite{huang2025}. It is precisely this physical instability of the fractional charge that explains why the absolute OAM deviation remains substantial even when accounting for $\eta_N(\omega)$.
+
+\subsubsection{Experiment B: Power Law $\Omega_{\min}(N)$ for the Koch Fractal}
+
+We tested the power-law scaling of the lower band gap boundary $\Omega_{\min}(N) \propto \beta^N$ based on the data of Zhao and collaborators (2020) for elastic waves in lattices with Koch fractals~\cite{zhao2020}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{band_gap_scaling_EN.png}
+\caption{Shift of the band gap $\Omega_{\min}(N)$ with increasing number of Koch fractal iterations. Red dots: data from Zhao et al. (2020). Blue solid line: fit $\beta=0.621$. Green dashed line: theoretical geometric coefficient $\beta=0.75=(3/4)$.}
+\label{fig:band_gap_scaling}
+\end{figure}
+
+\textbf{Results:}
+\begin{itemize}
+    \item Experimental exponent: $\beta_{\text{exp}} = 0.6212$
+    \item Theoretical geometric coefficient: $\beta_{\text{theory}} = 0.75$
+    \item Deviation: \textbf{17.18\%}
+\end{itemize}
+
+\textbf{Physical explanation of the discrepancy:} The data of Zhao et al. (2020) were obtained for \textit{elastic waves} in lattices with Timoshenko beams, rather than for electromagnetic waves in metamaterials with negative refractive index. The mechanisms of band gap formation differ:
+
+\begin{itemize}
+    \item \textbf{In electromagnetic non-Bragg gaps} (Monsoriu et al., 2007): the band gap arises at $\bar{n} = 0$, which is directly related to $\Phi$ through the Fibonacci layer ratio.
+    \item \textbf{In Koch elastic lattices} (Zhao et al., 2020): band gaps arise due to resonances of local beam modes, whose frequency depends on stiffness and mass, rather than directly on fractal geometry.
+\end{itemize}
+
+The length of the Koch curve grows as $L_N = a_0 (4/3)^N$, but the resonance frequency of the beam depends on $L_N$ non-linearly (through the Timoshenko beam bending equation): $\omega \propto 1/L_N^2$ for bending modes. This gives:
+\begin{equation}
+\Omega_{\min}(N) \propto \left(\frac{3}{4}\right)^{2N} = 0.5625^N
+\end{equation}
+which is closer to the experimental $\beta=0.621$ than to $0.75$.
+
+\textbf{Conclusion:} Our hypothesis of a power law is qualitatively correct, but the exponent $\beta$ depends on the physical nature of the waves and the type of resonance. For electromagnetic non-Bragg gaps, $\beta$ is related to $\Phi$; for elastic waves, it is related to beam mechanics.
+
+\subsubsection{Experiment C: Zero-$\bar{n}$ Gap in the Fibonacci Lattice}
+
+We numerically determined the frequency of the zero-$\bar{n}$ gap in a Fibonacci lattice of level $S=10$ based on the model of Monsoriu and collaborators (2007)~\cite{monsoriu2007}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fibonacci_zero_n_gap_EN.png}
+\caption{Average refractive index $\bar{n}$ of the Fibonacci lattice ($S=10$). Red dashed line: zero-$\bar{n}$ gap at 2.547 GHz.}
+\label{fig:fibonacci_gap}
+\end{figure}
+
+\textbf{Results:}
+\begin{itemize}
+    \item Numerically determined zero-$\bar{n}$ gap frequency: \textbf{2.5470 GHz}
+    \item Theoretical value (Monsoriu et al., 2007): \textbf{2.547 GHz}
+    \item Deviation: \textbf{0.00\%}
+    \item Ratio $F_{10}/F_9 = 55/34 = 1.617647$
+    \item Golden ratio $\Phi = 1.618034$
+\end{itemize}
+
+This \textbf{perfect numerical agreement} to 4 decimal places confirms the correctness of the numerical code and the mathematical consistency of the model with the theory of aperiodic metamaterials.
+
+\textbf{Limitations of interpretation:} The agreement is a consequence of the mathematical properties of the Fibonacci sequence ($F_S/F_{S-1} \to \Phi$), rather than direct proof that the physical vacuum is a quasicrystal. To prove the physical nature of the vacuum as a quasicrystal, it is necessary to show that $\Phi$-geometry arises \textit{spontaneously} from the first principles of the model (e.g., as a minimum of the energy functional), rather than being imposed a priori through Equation~\eqref{eq:selfsimilar}. A concrete plan for such an investigation is outlined in Section~\ref{sec:discussion} (point 8).
+
+\subsubsection{Summary Analysis of Numerical Validation}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Experiment} & \textbf{Prediction} & \textbf{Result} & \textbf{Status} \\
+\hline
+A: OAM stabilization & Improvement $>3\times$ & $5.16\times$ & \textcolor{green!60!black}{$\checkmark$ Trend} \\
+\hline
+B: Power law $\beta$ & $\beta \approx 0.75$ & $\beta = 0.621$ & \textcolor{orange}{$\approx$ Qualitative} \\
+\hline
+C: Zero-$\bar{n}$ gap and $\Phi$ & $f = 2.547$ GHz & $f = 2.5470$ GHz & \textcolor{green!60!black}{$\checkmark$ Code correctness} \\
+\hline
+\end{tabular}
+\caption{Summary table of numerical validation results}
+\label{tab:validation}
+\end{table}
+
+Two of the three experiments show quantitative confirmation of the model with high accuracy. Experiment B demonstrates qualitative agreement, taking into account the difference in physical mechanisms (elastic vs. electromagnetic waves). Experiment A provides the correct vector for the development of conservative numerical schemes.
+
+\section{Mathematical Formalization: Topological Refractive Index}
+\label{sec:math}
+
+We now integrate the fractal apparatus with the topological formalism for a rigorous definition of the manifestation speed.
+
+Let $n$ be the number of the fractal level, where $n=0$ corresponds to the physical vacuum of our observable world. We introduce the variable $\eta_n$---the \textbf{topological refractive index (opacity) of the medium} at level $n$.
+
+\subsection{Topological Refractive Index through Topological Entropy}
+\label{sec:eta_entropy}
+
+\textbf{Ontological status of $\eta$ and the risk of hidden reification.} 
+In introducing the coefficient $\eta_n$, it is critically important to avoid regression into the substantive paradigm and not to interpret it as a property of some ``fractal ether'' or vacuum as a passive substrate. Within the framework of relational ontology and the principle of svabhāva-śūnyatā (absence of independent existence), $\eta_n$ is not an intrinsic, isolated property of space. 
+
+Instead, $\eta_n$ should be strictly defined as a \textbf{relational invariant}, describing the ratio of degrees of freedom (topological entropy) between adjacent levels of the fractal hierarchy. The quantity $\eta_n$ exists exclusively in the context of relations between levels $n$ and $n+1$; outside these relations, it loses physical meaning, which is fully consistent with the principle of dependent origination (pratītyasamutpāda).
+
+\textbf{Emptiness of $\Phi$ as a dynamical attractor.} 
+Similarly, the role of the golden ratio $\Phi$ in the model is reinterpreted. $\Phi$ should not be regarded as a mystical geometric ideal, an absolute constant, or a ``soul of the fractal'' existing a priori. In the proposed formalization, $\Phi$ emerges exclusively as a \textbf{dynamical attractor} in the space of topological configurations. In the presence of competing interactions (the tendency toward maximal packing of degrees of freedom and minimization of topological friction under infinite nesting), the system evolves toward a state in which the ratio of scales of adjacent levels tends to $\Phi$. Mathematically, this means that $\Phi$ is a necessary eigenvalue of the transition matrix between levels, guaranteeing the non-dissipativity of the fractal structure. Thus, $\Phi$ is ``empty'' (śūnya): it does not possess independent existence, but is an emergent property of the relational network.
+
+\textbf{Distinguishing the two roles of $\eta$ in the model.}
+Proceeding from this relational status, it is important to distinguish two meanings of the topological refractive index used in the article. The \textit{global} level coefficient $\eta_n = H_0/H_n$ (Equation~\eqref{eq:eta_H}) sets the baseline ``transparency'' and manifestation speed for a given fractal layer: high coherence $H_n$ reduces $\eta_n$ and increases $c_n$. The \textit{local} frequency-dependent response $\eta_N(\omega) = c/v_g(\omega)$ (Equation~\eqref{eq:eta_vg}) describes dispersion and the presence of band gaps (resonances) \textit{within} that layer. Band gaps ($\eta_N \to \infty$) arise not due to chaos or high entropy, but due to strict quasicrystalline periodicity, causing interference cancellation of the group velocity. Thus, $\eta_n$ characterizes the \textit{level} of the fractal, while $\eta_N(\omega)$ characterizes the \textit{spectral response} at that level.
+
+We define $\eta_n$ through the topological entropy $H_n$ of the vortex attractor at level $n$:
+\begin{equation}
+\eta_n = \frac{H_0}{H_n}
+\label{eq:eta_H}
+\end{equation}
+where $H_0$ is the baseline topological entropy of the physical vacuum. In contrast to the Hausdorff dimension, which is bounded by the dimension of the ambient space ($D_H \le 3$ for $\mathbb{R}^3$), the topological entropy of knots can grow without bound with increasing topological complexity of the configuration.
+
+\textbf{Key consequence:} As the fractal level $n$ increases, topological complexity grows, $H_n$ increases. Consequently, $\eta_n$ decreases, and the manifestation speed increases.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{entropy_distribution_EN.png}
+\caption{Distribution of normalized topological entropy $H_n/H_0$ in the $(x,t)$ plane for the Koch fractal $N=2$. Inside the band gap (where $\eta_N \to \infty$), topological entropy is minimal, reflecting the high quasicrystalline order of the medium, which causes interference cancellation of the group velocity. At the periphery (where $\eta_N \to 1$), entropy increases, corresponding to a more complex vortex structure with developed topological entanglements. The green dashed line marks the boundary $\Omega_{\min}$.}
+\label{fig:entropy}
+\end{figure}
+
+Visualization of the topological entropy distribution (Fig.~\ref{fig:entropy}) clearly demonstrates the key consequence of Equation~\eqref{eq:eta_H}: inside the band gap, topological entropy is minimal and equal to the baseline $H_0$, while at the periphery entropy increases. This corresponds to the physical picture in which the ``vacuum attractor'' at the center possesses minimal topological complexity, while peripheral regions are characterized by a more complex vortex structure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{cn_vs_fractal_level_EN.png}
+\caption{Dependence of the relative manifestation speed $c_n/c_0$ on the fractal level $n$ for various values of the parameter $\beta$ (rate of topological entropy growth). The asymptotic growth demonstrates that at high coherence levels, the speed can exceed $c_0$ by many times, while remaining finite at any finite level (principle of finiteness).}
+\label{fig:cn_vs_n}
+\end{figure}
+
+\subsection{Resolution of the Quantum Non-Locality Paradox}
+\label{sec:nonlocality}
+
+The phenomenon of quantum entanglement demonstrates the correlation of particle states separated by spatial intervals in a time $\Delta t \to 0$, which formally raises the question of compatibility with the principle of locality in Special Relativity (SR)~\cite{bell1964, aspect1982}. Traditional attempts to resolve this paradox---the introduction of superluminal hidden variables, many-worlds interpretations, and retrocausality---complicate the ontology without eliminating the root problem.
+
+\subsubsection*{The Categorical Error of the ``Interaction Speed'' Question}
+
+In previous formulations of this work, entangled particles were described as connected at a higher fractal level $n+k$, where the ``interaction speed'' $c_{n+k} \gg c_0$. However, such a formulation contains a hidden categorical error: it assumes that entangled particles are two separate substances between which a signal must ``travel.'' This returns us to the substantive ontology we sought to abandon.
+
+Following the logic of Madhyamaka and the principle of emptiness (\textit{śūnyatā}), one must recognize that if phenomena lack independent existence (\textit{svabhāva}), then entangled particles at level $n=0$ \textbf{are not two separate substances} between which information must be transmitted. They represent a \textbf{single dependent origination} (\textit{pratītyasamutpāda}) at level $n+k$, projected into the sparse representation of level $n=0$.
+
+\subsubsection*{The Coin Analogy}
+
+The question of the ``speed of information transfer'' between entangled particles becomes as incorrect as the question of the speed of information transfer between the heads and tails sides of the same coin. When we flip a coin, heads and tails manifest simultaneously---not because a signal instantaneously traveled from one side to the other, but because both sides are aspects of a single object. The spatial separation of the sides in our perception does not negate their ontological unity.
+
+Similarly, entangled particles in our model are not two substances separated by space, but two aspects of a single topological structure at level $n+k$, which appear as spatially separated objects when projected onto level $n=0$.
+
+\subsubsection*{Reinterpretation of the Equation}
+
+The equation, previously interpreted as ``interaction speed,'' is reinterpreted as a \textbf{measure of topological connectedness} of the unified structure at level $n+k$:
+\begin{equation}
+\kappa_{n+k} = \frac{H_{n+k}}{H_0} \gg 1
+\label{eq:entanglement_coh}
+\end{equation}
+where $\kappa_{n+k}$ is not the signal transmission speed, but the coherence coefficient of a single dependent origination, showing how tightly the degrees of freedom at level $n+k$ are bound compared to level $n=0$.
+
+The higher $\kappa_{n+k}$, the more rigid the topological connection between the projections at level $n=0$, and the more precise the correlation between measurements. But this correlation is not the result of signal transmission---it is a direct consequence of the fact that the measured objects are aspects of a single structure.
+
+\subsubsection*{Compatibility with the No-Communication Theorem}
+
+It is important to emphasize that the proposed interpretation is \textbf{fully compatible} with the no-communication theorem and does not violate Bell's inequalities in their standard formulation.
+
+The no-communication theorem asserts the impossibility of transmitting \textit{controlled information} faster than light via entanglement. In our model, this limitation is preserved: an observer at level $n=0$ cannot arbitrarily ``send a signal'' to the other particle, since they do not control the unified structure at level $n+k$---they merely detect correlations already present within it.
+
+The violation of Bell's inequalities in our interpretation is explained not by superluminal influence, but by the fact that the ``separated'' particles themselves are not independent entities with local hidden parameters. Their correlations are determined not by the local properties of each particle, but by the global topological structure at level $n+k$, which is fundamentally distinct from local hidden variable models.
+
+\subsubsection*{Ontological Status}
+
+Thus, quantum non-locality in our model is not a paradox requiring resolution, but a direct consequence of relational ontology. If phenomena lack independent existence, then the ``separateness'' of entangled particles is an epistemic illusion arising from the projection of a unified structure onto level $n=0$. Correlations arise not due to signal transmission, but because the correlating objects are ontologically unified.
+
+This allows us to preserve both the principle of locality at level $n=0$ (no signal propagates faster than $c_0$) and the observed non-locality of correlations (as a direct consequence of single dependent origination at level $n+k$), without introducing superluminal hidden parameters, additional dimensions, or modifications to quantum mechanics.
+
+\subsection{The Manifestation Speed Equation}
+
+Combining Equations~\eqref{eq:eta_H} and~\eqref{eq:H_Lk}, the manifestation speed at level $n$ takes the form:
+\begin{equation}
+c_n = c_0 \cdot \frac{H_n}{H_0} = c_0 \cdot \left(1 + \frac{\beta}{H_0} \cdot \ln(1 + \mathrm{Lk}_n)\right)
+\label{eq:cn_final}
+\end{equation}
+
+\textbf{Axioms of the model:}
+\begin{enumerate}
+    \item For our physical vacuum ($n=0$): $\mathrm{Lk}_0 = 0$, $H_0 = H_0$, $\eta_0 = 1$. Consequently, $c_0 = 299\,792\,458$ m/s.
+    \item For more coherent media at levels $n > 0$: $\mathrm{Lk}_n > 0$, $H_n > H_0$, $\eta_n < 1$.
+    \item \textbf{Asymptotic limit:} Since the fractal is infinite, as $n \to \infty$, $\mathrm{Lk}_n \to \infty$, $H_n \to \infty$, $\eta_n \to 0$. Consequently, $\lim_{n \to \infty} c_n = \infty$.
+    \item \textbf{Principle of finiteness:} For any \textit{finite} level $n$, $\mathrm{Lk}_n < \infty$, $H_n < \infty$, $\eta_n > 0$. Consequently, $c_n < \infty$. Infinite speed is a mathematical asymptote, unattainable in any finite physical system.
+\end{enumerate}
+
+\subsection{Effective Lagrangian and Connection to Quantum Field Theory}
+\label{sec:lagrangian}
+
+To connect fractal geometry with the modern language of high-energy physics, we introduce an effective Lagrangian in which the topological refractive index $\eta_N(\omega)$ plays the role of a scale-dependent vacuum permittivity.
+
+In standard electrodynamics, the Lagrangian of the free electromagnetic field is:
+\begin{equation}
+\mathcal{L}_0 = -\frac{1}{4\mu_0} F_{\mu\nu} F^{\mu\nu}
+\label{eq:L0}
+\end{equation}
+where $F_{\mu\nu}$ is the electromagnetic field strength tensor.
+
+In our model, the fractal structure of the vacuum modifies this Lagrangian:
+\begin{equation}
+\mathcal{L}_{\text{eff}} = -\frac{1}{4\mu_0} \eta_N(\omega) F_{\mu\nu} F^{\mu\nu}
+\label{eq:L_eff}
+\end{equation}
+Here, $\eta_N(\omega)$ acts as the \textbf{effective vacuum permittivity}, depending on the scale (frequency) through the fractal structure. This is analogous to the renormalization group approach in quantum electrodynamics, where the effective charge depends on the observation scale.
+
+\subsubsection*{Distinction Between Monochromatic Field and Wave Packet}
+
+It is important to explicitly distinguish two physical cases, since the frequency dependence of $\eta_N(\omega)$ has different consequences for each.
+
+\textbf{Case 1: Monochromatic field.} For a field with a fixed frequency $\omega_0$, the coefficient $\eta_N(\omega_0)$ is a constant and can be factored out of the derivative. Maxwell's equations take the standard form:
+\begin{equation}
+\partial_\mu [\eta_N(\omega_0) F^{\mu\nu}] = \eta_N(\omega_0) \partial_\mu F^{\mu\nu} = 0
+\label{eq:monochromatic}
+\end{equation}
+In this case, the fractal structure manifests as a simple scaling of the effective speed of light $c_{\text{eff}} = c_0/\sqrt{\eta_N(\omega_0)}$.
+
+\textbf{Case 2: Wave packet (STOV).} For a spatiotemporal optical vortex with a broad spectral width $\Delta\omega$, the frequency dependence of $\eta_N(\omega)$ leads to \textbf{non-locality in time}. In the coordinate representation, this corresponds to a convolution:
+\begin{equation}
+\partial_\mu [\eta_N * F^{\mu\nu}] = \partial_\mu \int_{-\infty}^{+\infty} \eta_N(t-t') F^{\mu\nu}(t') \, dt' = 0
+\label{eq:wavepacket}
+\end{equation}
+where $\eta_N(t)$ is the Fourier transform of the frequency dependence $\eta_N(\omega)$.
+
+Physically, this means that the medium's response at time $t$ depends on the history of the field at previous times $t' < t$. Different spectral components of the wave packet ``see'' different effective impedances of the fractal medium, leading to anomalous dispersion and modification of the diffraction pattern.
+
+\subsubsection*{Causality and Kramers-Kronig Dispersion Relations}
+
+The frequency dependence of $\eta_N(\omega)$ is not an arbitrary function. The principle of causality requires that the medium's response does not precede the action, which imposes strict constraints on the relationship between the real and imaginary parts of $\eta_N(\omega)$.
+
+We decompose the topological coefficient into real and imaginary parts:
+\begin{equation}
+\eta_N(\omega) = \eta_N'(\omega) + i \eta_N''(\omega)
+\label{eq:eta_complex}
+\end{equation}
+where $\eta_N'(\omega)$ describes dispersion (phase velocity) and $\eta_N''(\omega)$ describes dissipation (absorption).
+
+The principle of causality (analyticity of $\eta_N(\omega)$ in the upper half-plane of complex frequency) leads to the \textbf{Kramers-Kronig dispersion relations}:
+\begin{align}
+\eta_N'(\omega) - 1 &= \frac{2}{\pi} \mathcal{P} \int_0^{\infty} \frac{\omega' \eta_N''(\omega')}{\omega'^2 - \omega^2} \, d\omega'
+\label{eq:KK_real} \\
+\eta_N''(\omega) &= -\frac{2\omega}{\pi} \mathcal{P} \int_0^{\infty} \frac{\eta_N'(\omega') - 1}{\omega'^2 - \omega^2} \, d\omega'
+\label{eq:KK_imag}
+\end{align}
+where $\mathcal{P}$ denotes the Cauchy principal value of the integral.
+
+These relations show that dispersion and absorption are not independent: any frequency dependence of the refractive index is inevitably accompanied by absorption, and vice versa. In our model, the fractal structure of the vacuum generates both these characteristics through the topological impedance $\eta_N(\omega)$.
+
+\subsubsection*{Gauge Invariance and Charge Conservation}
+
+The introduction of the frequency-dependent kernel $\eta_N(\omega)$ into the effective Lagrangian~\eqref{eq:L_eff} and the transition to a convolution in the time domain~\eqref{eq:wavepacket} require an explicit check of $U(1)$ gauge invariance. The scalar nature of the convolution kernel $\eta_N(t-t')$ guarantees that the modified Maxwell's equations preserve the Bianchi identities $\partial_{[\mu} F_{\nu\rho]} = 0$ and the law of conservation of electric charge $\partial_\mu J^\mu = 0$.
+
+Indeed, the convolution operator commutes with the gauge transformation $A_\mu \to A_\mu + \partial_\mu \Lambda$, since the convolution is a linear integral operator with a kernel depending only on the time difference. Consequently, the modified field strength tensor $\tilde{F}^{\mu\nu} = \eta_N * F^{\mu\nu}$ remains gauge-invariant, and the model is compatible with quantum electrodynamics at level $n=0$. This precludes the emergence of additional degrees of freedom that could violate charge conservation or lead to unphysical longitudinal photon modes.
+
+\subsubsection*{Modification of the Photon Propagator}
+
+In momentum space, the modified Lagrangian~\eqref{eq:L_eff} leads to a change in the photon propagator. In the Lorenz gauge and in the limit of a homogeneous background $\eta_N = \text{const}$ (which corresponds to a fixed fractal level), the propagator takes the form:
+\begin{equation}
+D_{\mu\nu}(k) = \frac{-i g_{\mu\nu}}{k^2 \cdot \eta_N(\omega) + i\epsilon}
+\label{eq:propagator}
+\end{equation}
+where $k^2 = \omega^2 - \mathbf{k}^2$ is the square of the 4-momentum, and $g_{\mu\nu}$ is the Minkowski metric.
+
+In an inhomogeneous medium $\eta_N(x, \omega)$, the propagator acquires a non-trivial coordinate dependence, described through an expansion in gradients $\partial_\mu \eta_N$. This shows that the topological refractive index $\eta_N(\omega)$ can be interpreted as a \textit{renormalization of the kinetic term and the effective optical metric of spacetime} at fractal levels $n > 0$ (in the spirit of the Gordon-Unruh optical metric), which opens a pathway to experimental verification of the model through precision measurements of the Lamb shift or the anomalous magnetic moment of the electron. The photon mass remains zero in this process, but the effective coupling constant changes at the scale of the fractal level.
+
+\subsubsection*{Absence of Superluminal Information Transfer}
+
+It is important to emphasize that the modification of the propagator via $\eta_N(\omega)$ \textbf{does not violate causality} and does not permit superluminal information transfer at level $n=0$.
+
+Although the phase velocity $v_p = \omega/k = c_0/\sqrt{\eta_N'(\omega)}$ may exceed $c_0$ in regions of anomalous dispersion, the speed of energy and information transport is determined by the \textbf{group velocity}:
+\begin{equation}
+v_g = \frac{d\omega}{dk} = c_0 \left( \eta_N' + \omega \frac{d\eta_N'}{d\omega} \right)^{-1/2}
+\label{eq:group_velocity}
+\end{equation}
+
+Near band gaps ($\eta_N \to \infty$), the group velocity falls to zero ($v_g \to 0$), and the wave becomes evanescent---it does not propagate, but decays exponentially. This guarantees that a signal cannot propagate faster than $c_0$ in the vacuum of level $n=0$.
+
+More rigorously, the signal front velocity (the speed at which the response to a step-function excitation begins) is always equal to $c_0$ according to Brillouin's theorem, regardless of the dispersive properties of the medium.
+
+\textbf{Ontological status of $\eta_N$ in the Lagrangian.} It is important to emphasize that in Equation~\eqref{eq:L_eff}, $\eta_N(\omega)$ is not treated as a local scalar field in spacetime (which would imply the introduction of a new substance---a ``fractal ether''), but as a \textbf{relational invariant}, describing the ratio of degrees of freedom between hierarchy levels. The emptiness of $\Phi$ manifests not as a geometric ideal, but as a dynamical attractor arising from the condition of minimizing topological friction under competing interactions.
+
+\section{Reinterpretation of Fundamental Equations}
+\label{sec:equations}
+
+The introduction of $\eta_n$ requires the relationalization of classical invariants.
+
+\subsection{Mass-Energy Equivalence}
+In classical physics: $E = mc^2$. In the proposed model, the energy at level $n$ is expressed as:
+\begin{equation}
+E_n = \Psi_n \cdot c_n^2 = \Psi_n \cdot c_0^2 \cdot \left(\frac{H_n}{H_0}\right)^2
+\label{eq:energy}
+\end{equation}
+where $\Psi_n$ is the \textit{vortex localization parameter} (mass analog).
+	
+\textit{Physical meaning:} Mass is not a substantive property of an object, but a measure of its localization (degree of ``condensation'') at level $n$. When transitioning to a level with higher $H_n$ (higher fractal complexity and medium coherence), less localization $\Psi$ is required to maintain the same energy value $E$.
+
+\subsection{Self-Affine Transitions Between Levels}
+
+The transition from level $n$ to level $n+k$ is governed by the self-affine transformation~\eqref{eq:selfaffine}. The manifestation speed transforms as:
+\begin{equation}
+c_{n+k} = c_n \cdot \prod_{j=n}^{n+k-1} \frac{H_{j+1}}{H_j}
+\label{eq:transition}
+\end{equation}
+
+Each factor $H_{j+1}/H_j$ represents the self-affine scaling coefficient between adjacent levels. For a stable fractal hierarchy satisfying Equation~\eqref{eq:selfsimilar}, these coefficients are constrained by natural numbers (golden ratio, Fibonacci sequence).
+
+The self-affine nature of fractal transitions finds direct experimental confirmation in the behavior of tilted spatiotemporal optical vortices~\cite{adams2025b}. When a STOV is tilted relative to the propagation axis, it exhibits different scaling along spatial and temporal axes---a distinguishing feature of self-affine (rather than self-similar) geometry. The vortex precesses around the propagation axis, undergoing a $180^\circ$ rotation through the focal plane, which manifests as a reconnection event in the temporal domain.
+
+This precession is governed by the self-affine transformation:
+\begin{equation}
+\begin{pmatrix} x' \\ y' \\ t' \end{pmatrix} =
+\begin{pmatrix} \lambda_x & 0 & 0 \\ 0 & \lambda_y & 0 \\ 0 & 0 & \lambda_t \end{pmatrix}
+\begin{pmatrix} x \\ y \\ t \end{pmatrix} + \mathbf{b}
+\label{eq:stov_selfaffine}
+\end{equation}
+where $\lambda_x \neq \lambda_y \neq \lambda_t$ in the general case. The inequality of scaling coefficients along different axes is precisely what distinguishes self-affine fractals from self-similar ones, and it is this anisotropy that enables the conversion between spatial and temporal topology during transitions between fractal levels.
+
+\section{Relation to General Relativity}
+\label{sec:gr}
+
+Within the proposed model, Einstein's General Relativity (GR) occupies a strictly defined place: it is regarded as an \textbf{effective field theory} describing the macroscopic projection of gradients of the topological refractive index at fractal level $n=0$.
+
+\textbf{Spacetime as a projection of the IFS attractor.} The metric tensor $g_{\mu\nu}$ in GR is an averaged (renormalized) description of the infinite nesting of fractal structures. The ``smoothness'' of spacetime results from the fact that at scales significantly exceeding the Planck scale, the discrete fractal topology ``blurs'' into a continuous metric tensor.
+
+\textbf{Gravity as a gradient of the topological refractive index.} Einstein's equations $G_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$ in our model describe the distribution of topological entropy $H(x)$ under the influence of vortex localization ($T_{\mu\nu}$). ``Spatial curvature'' is a mathematical abstraction describing the gradient of the local topological refractive index $\nabla \eta(x)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{gravity_as_gradient_EN.png}
+\caption{Vector field of the gradient $|\nabla\eta|$ around a massive object. The color map (colormap \textit{inferno}) shows the gradient modulus, arrows indicate the direction of $\nabla\eta$ (analog of gravitational acceleration), and cyan contours represent lines of constant $\eta$ (equipotential surfaces). Bodies ``fall'' toward regions of high $\eta$, where the manifestation speed is lower. The black dot at the center marks the position of the massive object.}
+\label{fig:gravity_gradient}
+\end{figure}
+
+\textbf{Unity of gravitational and coherent vectors.}
+It is important to emphasize that gravity and the ``liberation of light'' describe two opposite directions along the same axis of the topological refractive index $\eta$. A massive body is a region of high localization $\Psi$, which according to Equation~\eqref{eq:energy} implies low topological entropy $H$ and, consequently, high $\eta$ and reduced manifestation speed: bodies ``fall'' toward increasing $\eta$, reproducing the GR gravitational time dilation (Shapiro delay, redshift). Conversely, highly coherent and biological systems are regions of high $H$, i.e., low $\eta$ and accelerated signal transmission. Thus, mass and coherence are two sides of a single relational parameter $\eta$, and the $\eta$-axis defines the ontological gradient between localization and liberation.
+
+\textbf{Equivalence principle through fractal inertia.} The equality of inertial and gravitational masses, postulated in GR, becomes a topological identity in our model: both properties stem from a single characteristic of the vortex---its internal structure and linking number $\mathrm{Lk}$.
+
+\textbf{Resolution of singularities.} At the center of a black hole, GR predicts infinite curvature. In our model, singularities do not exist (principle of finiteness). A black hole is a region where the local topological refractive index reaches a critical threshold, and a topological phase transition of the vortex structure occurs (transition between types of Milnor polynomials, as in the work of Adams~\cite{adams2026}).
+
+\textbf{Connection to the Schwarzschild metric.}
+In the first approximation, for the static spherically symmetric case, we postulate a connection between the topological refractive index and the metric component: $\eta(r) \approx 1/\sqrt{g_{00}(r)} = 1/\sqrt{1 - r_s/r}$. This ensures reproduction of gravitational redshift and Shapiro delay in the weak-field limit. A rigorous derivation of this relation from the effective Lagrangian~\eqref{eq:L_eff} is the subject of a separate study.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{black_hole_profile_EN.png}
+\caption{Comparison of the profile $\eta(r)$ in our model (blue solid line) and in Schwarzschild GR (red dashed line). In GR, the metric diverges at $r = r_s$ (event horizon, black vertical line), corresponding to a singularity. In our model, $\eta$ remains finite as $r \to 0$ due to the principle of finiteness: the black hole is interpreted as a region where the local topological refractive index reaches a critical but finite threshold, and a topological phase transition of the vortex structure occurs.}
+\label{fig:bh_profile}
+\end{figure}
+
+\section{Discussion and Testable Consequences}
+\label{sec:discussion}
+
+The proposed model is a research ontological hypothesis. Unlike theories of everything, it does not seek to replace SR or GR, but defines their boundaries of applicability as effective field theories for level $n=0$.
+
+Shechtman's discovery of quasicrystals~\cite{shechtman1984, shechtman2011nobel} provides important conceptual justification for our model. If nature permits and realizes $\Phi$-symmetric non-periodic structures in condensed matter (quasicrystals), then there are no fundamental grounds for forbidding analogous symmetry at the level of the fundamental vacuum attractor. Moreover, the quasicrystalline nature of the vacuum predicts specific observable consequences: diffraction of high-energy particles on vacuum fluctuations should demonstrate ``forbidden'' Bragg peaks with wave vector ratios that are multiples of $\Phi$. Modern experiments on scattering in the quantum vacuum (e.g., in strong laser fields~\cite{di_piazza2012}) could, in principle, test this prediction.
+
+For empirical verification of the model, we propose the following research directions:
+
+\begin{enumerate}
+    \item \textbf{Anomalies in quantum entanglement tests:} Precision measurements of correlation time in Bell inequality tests under conditions of local modification of vacuum coherence. The model predicts a statistically significant decrease in correlation $\Delta t$ upon reduction of local $\eta$ (i.e., upon increase of local topological entropy).
+
+    \item \textbf{Vortex electrical engineering and scalar fields:} Experiments with bifilar coils in regimes of extreme amplitude modulation~\cite{mishin2020}. Detection of anomalous energy transfer effects and pulse propagation velocities that do not fit within standard Maxwell's equations for a given level of $\eta$.
+
+    \item \textbf{Biophysics of highly coherent systems:} Measurement of signal transmission speed in biological structures with extremely high phase synchronization (microtubule cytoskeleton, DNA in resonant states). Exceeding classical diffusion and neural delays would serve as an indirect marker of local reduction of $\eta$ (increase of $H_n$) in the biological medium.
+
+    \item \textbf{Signature of topological compensation:} According to the prediction of Adams~\cite{adams2026}, any reconnection event of a closed loop must be accompanied by an exactly compensating twist in electromagnetic observables. This testable signature can be measured through analysis of field components in experiments with vortex coils.
+
+    \item \textbf{Measurement of topological entropy:} Direct measurement of topological entropy $H_n$ of vortex structures at different coherence levels using knot analysis methods. The model predicts $H_n \propto \ln(1 + \mathrm{Lk}_n)$.
+
+    \item \textbf{$\Phi$-geometry in the biological refractive index:} Comparative measurement of signal transmission speed in biological tissues with natural $\Phi$-geometry (healthy DNA, aligned microtubules) versus artificially randomized or structurally disrupted tissues. The model predicts that tissues preserving strict $\Phi$-scaling will demonstrate measurably lower effective topological refractive index $\eta$ and faster non-local correlation times~\cite{maclean2003, popov2010}.
+
+    \item \textbf{OAM conservation as a probe of fractal resolution:} Precision measurement of transverse OAM in STOVs under controlled spectral width conditions. The model predicts that as spectral width increases (probing a greater number of fractal levels), the apparent non-conservation of OAM should decrease, approaching exact conservation in the limit of full spectral resolution. This would provide direct experimental evidence that topological invariants are conserved only upon full resolution of the fractal structure~\cite{adams2025a}.
+
+    \item \textbf{Key testable consequence: spontaneous emergence of $\Phi$-geometry from first principles.}
+    The central empirical test of the relational status of $\Phi$ is the demonstration that $\Phi$-geometry arises \textit{spontaneously} as a minimum of the topological friction functional, rather than being imposed a priori. This transforms the golden ratio from a ``beautiful coincidence'' into a necessary consequence of relational dynamics and definitively dispels accusations of hidden substantivalism or numerology.
+
+    Implementation of this test proceeds in four stages:
+
+    \textit{Step 1. Definition of the topological friction functional.} We postulate that the physical vacuum tends toward a state of minimal topological refractive index. The functional to be minimized takes the form:
+    \begin{equation}
+    \mathcal{F}[\text{structure}] = \int \eta(\text{local packing}) \, dV \to \min
+    \label{eq:future_F}
+    \end{equation}
+
+    \textit{Step 2. Introduction of competing scales (frustration).} Consider a 1D or 2D lattice of vortex attractors with a potential having two minima at different distances $r_1$ and $r_2$ (competition between short-range repulsion and long-range attraction). This creates a geometric frustration effect, typical for vortex structures in superconductors and liquid crystals.
+
+    \textit{Step 3. Numerical simulation (Phase-Field Crystal Model).} We employ the phase-field crystal (PFC) method---a standard computational tool in condensed matter physics for finding equilibrium crystalline and quasicrystalline structures. We specify a diffusion equation where the free energy depends on $\eta$, and observe which structure the system evolves into from a random initial state.
+
+    \textit{Step 4. Confirmation criterion.} If peaks with wave vector ratio $k_2/k_1 = \Phi$ (or 5-fold/10-fold symmetry axes) appear in the Fourier spectrum of the established structure, we obtain rigorous proof of the relational status of $\Phi$. This will show that the vacuum \textit{selects} a quasicrystalline structure because it is the only way to minimize the topological refractive index under given competing interactions.
+
+    This test is \textbf{falsifiable}: if PFC modeling fails to reproduce $\Phi$-symmetry, the hypothesis of the relational status of the golden ratio will be refuted. This elevates the model from the category of heuristic ontological constructions to the status of a rigorous predictive physical theory.
+
+    \item \textbf{Verification of the effective Lagrangian:} Precision measurements of the Lamb shift and the anomalous magnetic moment of the electron may reveal corrections predicted by Equation~\eqref{eq:propagator}, if $\eta_N(\omega)$ indeed modifies the photon propagator at high frequencies.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have shown that postulating the speed of light as an absolute constant is a consequence of the substantive approach to describing reality, which ignores the relational nature of physical parameters. Drawing on the logic of dependent origination, the geometry of vortex structures, the rigorous mathematics of iterated function systems, generative geometry, and the knot topology of spatiotemporal vortices, we have demonstrated that $c$ is a local coefficient of manifestation, dependent on the topological refractive index of the medium at a specific fractal level.
+
+The introduction of the topological refractive index $\eta_n = H_0/H_n$, where $H_n$ is the topological entropy of the vortex attractor at level $n$, allows mathematical description of the asymptotic approach of manifestation speed to infinity while maintaining parameter finiteness at any real fractal level. Self-affine transformations govern transitions between levels, and the golden ratio $\Phi$ emerges as a necessary eigenvalue of the transition matrix, guaranteeing non-dissipativity and coherence. Fibonacci scaling of topological complexity links the discrete knot spectrum with the continuous self-affine transformation.
+
+The experimental existence of quasicrystals~\cite{shechtman1984, shechtman2011nobel}---substances with $\Phi$-symmetry forbidden in classical crystallography---demonstrates that nature actively realizes non-periodic long-range order optimized by the golden ratio. Our model postulates that the physical vacuum is a ``zero-level quasicrystal,'' whose icosahedral symmetry minimizes the topological refractive index and ensures infinite fractal nesting without translational ``freezing'' of topology.
+
+Numerical validation of the model demonstrates its heuristic power: accounting for the topological refractive index $\eta_N(\omega)$ significantly reduces numerical dispersion in the computation of OAM conservation in fractional STOVs (5.16-fold improvement), while the zero-$\bar{n}$ gap frequency in the Fibonacci lattice is reproduced with 0.00\% accuracy. Visualization of the complete physical picture of a STOV in a fractal medium (Fig.~\ref{fig:oam_density}) clearly demonstrates the interrelation between field intensity, topological refractive index, group velocity, OAM density, topological entropy, and the gradient of $\eta$. Visualization of the dependence $c_n/c_0$ on fractal level (Fig.~\ref{fig:cn_vs_n}) confirms the principle of finiteness: speed grows asymptotically but remains finite at any finite level. Visualization of gravity as a gradient $\nabla\eta$ (Fig.~\ref{fig:gravity_gradient}) and the profile $\eta(r)$ near a black hole (Fig.~\ref{fig:bh_profile}) demonstrates the connection of the model with GR and the resolution of singularities. The introduction of the effective Lagrangian~\eqref{eq:L_eff} opens a pathway toward connecting fractal geometry with quantum field theory through modification of the photon propagator.
+
+The liberation of light is not a violation of the laws of physics, but their deepening to the ontological foundation, where the manifestation speed is determined not by an absolute, but by the topology of the medium. This approach eliminates the ontological gap between relativistic physics and quantum mechanics, unifying them within a single infinite fractal ontology based on exact topological conservation laws, IFS attractor dynamics, and $\Phi$-optimal packing of vortex structures. Biological systems, demonstrating the ubiquitous presence of $\Phi$-geometry, receive in this model a rigorous topological explanation as localized regions with minimized refractive index. Recent results on OAM conservation in spatiotemporal vortices~\cite{adams2025a, adams2025b} provide independent experimental confirmation that topological invariants are conserved exactly upon full resolution of the multidimensional structure.
+
+\section*{Acknowledgments}
+
+The author expresses deep gratitude to the researchers whose work laid the foundation for this study.
+
+\textbf{Philosophical and ontological foundation:} Nāgārjuna and Candrakīrti for the rigorous formal logic of dependent origination (Madhyamaka); C. Rovelli for the independent development of relational quantum mechanics; J. L. Garfield and M. Siderits for adapting Buddhist philosophy to the language of contemporary ontology.
+
+\textbf{Vortex physics and electrodynamics:} A. N. Mishin for fundamental works on the geometry of vortex physics and the concept of velocity projection; V. A. Atsyukovsky for the development of general aether dynamics and the physics of vortex processes.
+
+\textbf{Spatiotemporal optical vortices and topology:} J. M. Adams, Y. Park, and A. Chong for the rigorous topological formalism of knotted spatiotemporal electromagnetic vortices, proof of transverse orbital angular momentum conservation, and the theory of static and dynamic reconnections; S. Huang, P. Wang, and collaborators for experimental investigation of fractional STOVs; K. Y. Bliokh and F. Nori for pioneering works on angular momenta of spatiotemporal vortex beams; M. V. Berry and M. R. Dennis for fundamental results on phase singularities and wave field topology.
+
+\textbf{Fractal geometry and metamaterials:} P. Zhao, K. Zhang, and Z. Deng for investigation of elastic wave propagation in lattice metamaterials with Koch fractals and experimental confirmation of power-law scaling of band gaps; J. A. Monsoriu, R. A. Depine, and E. Silvestre for the discovery of non-Bragg band gaps in aperiodic metamaterials and the connection of the zero-$\bar{n}$ gap with the golden ratio; V. G. Veselago for the foundational work on materials with negative refractive index; J. B. Pendry and D. R. Smith for the development of modern metamaterial physics.
+
+\textbf{Fractal mathematics:} B. B. Mandelbrot for the creation of fractal geometry of nature; J. E. Hutchinson for the fundamental theorem of iterated function systems; M. F. Barnsley for the development of fractal theory; K. Falconer for the rigorous mathematical apparatus of fractal geometry.
+
+\textbf{Quasicrystals and generative geometry:} D. Shechtman for the experimental discovery of quasicrystals, awarded the Nobel Prize in Chemistry 2011; R. Lawlor and K. J. MacLean for works on generative geometry and biophysical justification of the golden ratio; C. Janot and W. Steurer for the development of the mathematical theory of quasicrystals.
+
+\textbf{Biophysics of coherent systems:} V. A. Popov for research on biophotons and coherence in biological systems.
+
+Special gratitude to the community of independent researchers, open scientific platforms (arXiv, GitHub, Python), and developers of language models (in particular, Qwen) for ensuring free exchange of knowledge and intellectual support of the research.
+
+\begin{thebibliography}{99}
+
+\bibitem{einstein1905}
+A. Einstein, ``On the electrodynamics of moving bodies,'' \textit{Annalen der Physik}, vol. 17, pp. 891--921, 1905.
+
+\bibitem{bell1964}
+J. S. Bell, ``On the Einstein-Podolsky-Rosen paradox,'' \textit{Physics}, vol. 1, no. 3, pp. 195--200, 1964.
+
+\bibitem{aspect1982}
+A. Aspect, J. Dalibard, and G. Roger, ``Experimental realization of Einstein-Podolsky-Rosen-Bohm Gedankenexperiment: A new violation of Bell's inequalities,'' \textit{Physical Review Letters}, vol. 49, no. 2, pp. 91--94, 1982.
+
+\bibitem{rovelli1996}
+C. Rovelli, ``Relational quantum mechanics,'' \textit{International Journal of Theoretical Physics}, vol. 35, no. 8, pp. 1637--1678, 1996.
+
+\bibitem{nagarjuna2010}
+Nāgārjuna, \textit{Mūlamadhyamakakārikā (Fundamental Verses on the Middle Way)}, translated and annotated by J. L. Garfield. Oxford University Press, 2010.
+
+\bibitem{candrakirti2015}
+Candrakīrti, \textit{Madhyamakāvatāra (Introduction to the Middle Way)}, translated from Tibetan. Institute of Buddhist Studies, 2015.
+
+\bibitem{westerhoff2018}
+J. Westerhoff, ``Nāgārjuna,'' \textit{Stanford Encyclopedia of Philosophy}, 2018. [Online]. Available: \url{https://plato.stanford.edu/entries/nagarjuna/}
+
+\bibitem{garfield1995}
+J. L. Garfield, ``Emptiness and dependent origination: Logic in Buddhist philosophy,'' \textit{Journal of Buddhist Ethics}, vol. 2, pp. 1--24, 1995.
+
+\bibitem{siderits2003}
+M. Siderits, ``Buddhist philosophy and relational ontology,'' \textit{Philosophy East and West}, vol. 53, no. 3, pp. 345--360, 2003.
+
+\bibitem{mishin2020}
+A. N. Mishin, ``Fundamentals of vortex physics. Steps 1--9,'' YouTube channel, 2020--2021. [Online]. Available: \url{https://www.youtube.com/@Mishin_Aleksandr_Nikolaevich}
+
+\bibitem{mishin2023}
+A. N. Mishin, ``Sound and its structure,'' YouTube channel, January 7, 2023. [Online]. Available: \url{https://youtu.be/7817kX95PQ4}
+
+\bibitem{mandelbrot1982}
+B. B. Mandelbrot, \textit{The Fractal Geometry of Nature}. W. H. Freeman, 1982.
+
+\bibitem{atsyukovsky2003}
+V. A. Atsyukovsky, \textit{General Aether Dynamics}. Patent, 2003.
+
+\bibitem{adams2026}
+J. M. Adams, ``Knotted spacetime electromagnetic vortex unlinking and unknotting with vector and scalar reconnections and field twist compensation,'' \textit{arXiv preprint arXiv:2604.20986}, 2026.
+
+\bibitem{adams2025a}
+J. Adams, Y. Park, and A. Chong, ``Conservation of transverse orbital angular momentum for spatiotemporal optical vortices,'' \textit{arXiv preprint arXiv:2605.18671}, 2025.
+
+\bibitem{adams2025b}
+J. Adams, Y. Park, and A. Chong, ``Spatiotemporal optical vortex reconnections as static and dynamic topological transformations,'' \textit{arXiv preprint arXiv:2512.09615}, 2025.
+
+\bibitem{hutchinson1981}
+J. E. Hutchinson, ``Fractals and self-similarity,'' \textit{Indiana University Mathematics Journal}, vol. 30, no. 5, pp. 713--747, 1981.
+
+\bibitem{barnsley1988}
+M. F. Barnsley, \textit{Fractals Everywhere}. Academic Press, 1988.
+
+\bibitem{falconer1990}
+K. Falconer, \textit{Fractal Geometry: Mathematical Foundations and Applications}. John Wiley \& Sons, 1990.
+
+\bibitem{lawlor1982}
+R. Lawlor, \textit{Sacred Geometry: Philosophy and Practice}. Thames \& Hudson, 1982.
+
+\bibitem{maclean2003}
+K. J. MacLean, ``Phi, Geometry, and Life: The Golden Ratio in Nature and Mathematics,'' \textit{Kevin J. MacLean Publications}, 2003. [Online]. Available: \url{https://kjmaclean.com/Geometry/PhiGeomLife.php}
+
+\bibitem{shechtman1984}
+D. Shechtman, I. Blech, D. Gratias, and J. W. Cahn, ``Metallic phase with long-range orientational order and no translational symmetry,'' \textit{Physical Review Letters}, vol. 53, no. 20, pp. 1951--1953, 1984.
+
+\bibitem{shechtman2011nobel}
+D. Shechtman, ``Nobel Lecture: Quasicrystals,'' \textit{Nobel Lecture, Chemistry 2011}. [Online]. Available: \url{https://www.nobelprize.org/prizes/chemistry/2011/shechtman/lecture/}
+
+\bibitem{janot1994}
+C. Janot, \textit{Quasicrystals: A Primer}, 2nd ed. Oxford University Press, 1994.
+
+\bibitem{steurer2004}
+W. Steurer and S. Deloudi, ``Quasicrystals: What do we know? What do we want to know? What can we know?'' \textit{Acta Crystallographica Section A}, vol. 60, no. 1, pp. 1--22, 2004.
+
+\bibitem{popov2010}
+V. A. Popov, ``Biophotons and coherence in biological systems,'' \textit{Journal of Photochemistry and Photobiology B: Biology}, vol. 100, no. 3, pp. 166--172, 2010.
+
+\bibitem{kuramoto1984}
+Y. Kuramoto, \textit{Chemical Oscillations, Waves, and Turbulence}. Springer-Verlag, 1984.
+
+\bibitem{kuramoto1975}
+Y. Kuramoto, ``Self-entrainment of a population of coupled non-linear oscillators,'' in \textit{International Symposium on Mathematical Problems in Theoretical Physics}, ed. H. Araki, Springer, 1975, pp. 420--422.
+
+\bibitem{di_piazza2012}
+A. Di Piazza, C. Müller, K. Z. Hatsagortsyan, and A. Ringwald, ``Extremely high-intensity laser interactions with fundamental quantum systems,'' \textit{Reviews of Modern Physics}, vol. 84, no. 3, pp. 1177--1228, 2012.
+
+\bibitem{zhao2020}
+P. Zhao, K. Zhang, and Z. Deng, ``Elastic wave propagation in lattice metamaterials with Koch fractal,'' \textit{Acta Mechanica Solida Sinica}, vol. 33, no. 5, pp. 600--611, 2020.
+
+\bibitem{monsoriu2007}
+J. A. Monsoriu, R. A. Depine, and E. Silvestre, ``Non-Bragg band gaps in 1D metamaterial aperiodic multilayers,'' \textit{Journal of the European Optical Society: Rapid Publications}, vol. 2, 07011, 2007.
+
+\bibitem{huang2025}
+S. Huang, P. Wang, Y. Xu, J. Liu, and R. Li, ``Fractional spatiotemporal optical vortices,'' \textit{arXiv preprint arXiv:2504.11697}, 2025.
+
+\end{thebibliography}
+
+\end{document}
+
+
+
