@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or data in your research, please cite this work."
+title: "Topological Refractive Index of Fractal Media: OAM Conservation in Fractional STOVs and Zero-n¯ Gap in Fibonacci Lattices"
+authors:
+  - family-names: Goroshko
+    given-names: Dmitry Olegovich
+    orcid: "https://orcid.org/0009-0008-5555-6133"
+version: 1.0.0
+date-released: 2026-12-11
+doi: "10.5281/zenodo.25052389"
+url: "https://github.com/dmitryolegovichgoroshko/topological-refractive-index"
+abstract: "Numerical experiments and mathematical models accompanying the paper on the topological refractive index, OAM conservation in fractional STOVs, and the zero-n¯ gap in Fibonacci lattices."
+license: MIT
